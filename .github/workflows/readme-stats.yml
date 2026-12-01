@@ -15,12 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate stats card
+      - name: Generate stats card (dark)
         uses: stats-organization/github-readme-stats-action@v2.0.2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_border=true&bg_color=0a0a0a&title_color=fafafa&icon_color=fafafa&text_color=a1a1aa
-          path: profile/stats.svg
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&bg_color=102010&title_color=ffe0c0&icon_color=ffb0c0&text_color=d6ddc7&ring_color=ffb0c0&border_color=2f4324
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate stats card (light)
+        uses: stats-organization/github-readme-stats-action@v2.0.2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&bg_color=fff6ea&title_color=102010&icon_color=b04a6a&text_color=55613f&ring_color=b04a6a&border_color=e8d8bd
+          path: profile/stats-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit cards
